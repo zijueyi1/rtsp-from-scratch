@@ -1,5 +1,7 @@
 # rtsp-from-scratch
 
+[![CI](https://github.com/zijueyi1/rtsp-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/zijueyi1/rtsp-from-scratch/actions/workflows/ci.yml)
+
 A hand written RTSP control server and RTP packetizer for H.264, running in
 plain user space on the host machine. No vendor SDK, no capture hardware, no
 encoder: the media source is a file on disk.
