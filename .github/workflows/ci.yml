@@ -15,7 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build clang
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build clang ffmpeg
+      - name: Generate H.264 test samples
+        run: sh tools/gen_samples.sh
       - name: Configure, build, and test preset
         run: |
           CC=clang cmake --preset ${{ matrix.preset }}
