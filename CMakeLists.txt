@@ -13,6 +13,10 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
+if(UNIX AND NOT APPLE)
+  add_compile_definitions(_POSIX_C_SOURCE=200809L _DEFAULT_SOURCE)
+endif()
+
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
 endif()
@@ -30,7 +34,11 @@ find_package(Threads REQUIRED)
 # can pick a clock that matches whichever behaviour the platform actually has,
 # instead of assuming one and getting an instantly expired deadline.
 include(CheckSymbolExists)
+if(UNIX AND NOT APPLE)
+  set(CMAKE_REQUIRED_DEFINITIONS "-D_POSIX_C_SOURCE=200809L")
+endif()
 check_symbol_exists(pthread_condattr_setclock "pthread.h" HAVE_PTHREAD_CONDATTR_SETCLOCK)
+unset(CMAKE_REQUIRED_DEFINITIONS)
 
 add_library(rtsp_warnings INTERFACE)
 target_compile_options(rtsp_warnings INTERFACE
